@@ -5,52 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mind Curator Studio — The road to your website</title>
 <meta name="description" content="Mind Curator Studio, Hyderabad. Interactive, design-led websites. Free sample homepage first, then eight clear steps from first conversation to handover.">
-<meta name="theme-color" content="#0F4C4A">
-<link rel="stylesheet" href="vendor/lenis.css?v=7">
-<link rel="stylesheet" href="css/style.css?v=7">
+<meta name="theme-color" content="#F5EEDC">
+<link rel="stylesheet" href="vendor/lenis.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body class="is-loading">
 
 <canvas id="world" aria-label="3D map of the eight steps" role="img"></canvas>
+<div class="edgeblur" aria-hidden="true"></div>
 
 <!-- loader -->
-<div id="loader" class="loader" role="status" aria-live="polite">
-  <div class="loader__in">
-    <svg class="loader__van" viewBox="0 0 160 90" aria-hidden="true"><path d="M0 78h160" stroke="#2B2118" stroke-width="3"/><path d="M6 78h148" stroke="#D43D2A" stroke-width="3" stroke-dasharray="10 8"/><rect x="34" y="26" width="92" height="40" rx="8" fill="#FFC72C" stroke="#2B2118" stroke-width="3"/><rect x="34" y="42" width="92" height="6" fill="#F5EEDC"/><rect x="92" y="32" width="26" height="16" rx="3" fill="#0F4C4A"/><rect x="44" y="32" width="40" height="12" rx="3" fill="#0F4C4A"/><circle cx="56" cy="68" r="10" fill="#2B2118"/><circle cx="56" cy="68" r="4" fill="#F5EEDC"/><circle cx="106" cy="68" r="10" fill="#2B2118"/><circle cx="106" cy="68" r="4" fill="#F5EEDC"/></svg>
-    <p class="loader__mark">MIND CURATOR</p>
-    <p class="loader__sub">STUDIO</p>
-    <div class="loader__bar"><i id="loaderDot"></i></div>
-    <p class="loader__pct"><span id="loaderPct">0</span>%</p>
-    <p class="loader__fact"><span class="script">Did you know</span><span id="loaderFact"></span></p>
-  </div>
+<div id="loader" class="loader paper" role="status" aria-live="polite">
+  <div class="loader__mid"><b id="loaderPct">0</b><p class="lk"><span class="caps">LOADING</span><span class="script">the</span><span class="caps">ROAD</span></p></div>
+  <div class="wavy" aria-hidden="true"><svg viewBox="0 0 1000 120" preserveAspectRatio="none"><path class="wavy__t" d="M0 60C90 0 170 120 260 62S430 4 520 60 700 118 790 58 930 16 1000 60"/><path class="wavy__p" id="loaderLine" pathLength="1000" d="M0 60C90 0 170 120 260 62S430 4 520 60 700 118 790 58 930 16 1000 60"/></svg><i></i><i></i></div>
+  <p class="loader__fact"><b>DID YOU KNOW</b><span id="loaderFact"></span></p>
 </div>
 
 <!-- hero gate -->
 <div id="gate" class="gate" hidden>
-  <p class="gate__tag"><svg class="shield" viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2l16 5v15c0 10-7 17-16 20C11 39 4 32 4 22V7z" fill="#F5EEDC"/><text x="20" y="27" text-anchor="middle" font-size="15" font-family="Anton,Impact,sans-serif" fill="#0F4C4A">MC</text></svg><span>8 STEPS<br>4 DOCUMENTS</span></p>
-  <h1 class="gate__title"><span class="script">The road to</span><span class="caps">YOUR WEBSITE</span></h1>
-  <div class="gate__cta">
-    <button class="pill pill--y" id="gateStart" type="button">START THE JOURNEY</button>
-    <button class="pill pill--d" id="gateSteps" type="button">JUMP TO A STEP</button>
+  <div class="gate__bg" id="gateBg"></div>
+  <svg class="gate__route" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 120C110 20 210 190 340 104S560 10 680 96 880 190 1010 70"/></svg>
+  <div class="gate__stack">
+    <p class="lockup"><b>MIND CURATOR</b><i>×</i><span>STUDIO</span></p>
+    <div class="gate__row"><span class="gate__yr">8<small>STEPS</small></span><h1 class="gate__title">WEBSITE</h1><span class="gate__yr">4<small>DOCUMENTS</small></span></div>
+    <p class="gate__sub"><span class="script">Free sample</span><span class="script">first</span><small>THE ROAD TO YOUR WEBSITE<br>MIND CURATOR STUDIO<br>HYDERABAD, INDIA</small></p>
   </div>
-  <p class="gate__foot">MIND CURATOR STUDIO · HYDERABAD, INDIA</p>
+  <p class="gate__tag">FREE SAMPLE HOMEPAGE FIRST<br>BUILT ONLY AFTER A YES<br>PAY AFTER YOU LOVE IT</p>
+  <div class="gate__cta">
+    <button class="pill pill--y pill--ring" id="gateStart" type="button">START YOUR JOURNEY</button>
+    <button class="tlink" id="gateSteps" type="button">JUMP TO A STEP</button>
+  </div>
 </div>
 
-<!-- map hub UI -->
+<!-- top bar: map hub and step pages -->
+<header id="bar" class="bar" hidden>
+  <a class="bar__brand" href="#/" id="barBrand"><b>MIND CURATOR</b><span>STUDIO</span></a>
+  <p class="bar__lock"><span class="script">8 Steps</span><svg class="shield" viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2l16 5v15c0 10-7 17-16 20C11 39 4 32 4 22V7z" fill="#2B2118"/><text x="20" y="27" text-anchor="middle" font-size="15" font-family="Anton,Impact,sans-serif" fill="#F5EEDC">MC</text></svg><span class="script">4 Documents</span></p>
+  <div class="bar__right">
+    <button type="button" id="btnSteps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span>STEPS</span></button>
+    <button type="button" id="btnMap"><span>3D MAP</span></button>
+    <button type="button" id="btnStamps" class="bar__stamps" aria-label="Stamps collected"><span>COLLECT ALL<br>STEP STAMPS</span><b id="stampCount">0/8</b></button>
+  </div>
+</header>
+
+<!-- hub extras -->
 <div id="hub" class="hub" hidden>
-  <header class="top">
-    <a class="top__mark" href="#/">MIND CURATOR</a>
-    <div class="top__seg"><button type="button" id="btnSteps">STEPS</button><button type="button" id="btnMap" class="is-on">3D MAP</button></div>
-    <div class="top__right">
-      <button type="button" class="pill pill--y pill--s" id="btnVehicle"><svg viewBox="0 0 28 16" aria-hidden="true"><rect x="2" y="2" width="22" height="9" rx="2" fill="#2B2118"/><circle cx="8" cy="12" r="3" fill="#2B2118"/><circle cx="19" cy="12" r="3" fill="#2B2118"/></svg><span>SWAP VEHICLE</span></button>
-      <button type="button" class="pill pill--d pill--s" id="btnStamps" aria-label="Stamps collected"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 5.6 6 .7-4.5 4.1 1.3 6L10 14.3 4.6 17.4l1.3-6L1.4 7.3l6-.7z" fill="#FFC72C"/></svg><span id="stampCount">0/8</span></button>
+  <p class="pintip" id="pinTip" hidden></p>
+  <div class="vehw">
+    <div id="vehicle" class="veh" hidden>
+      <button type="button" data-v="van"><i></i><b>CAMPER VAN</b></button>
+      <button type="button" data-v="suv"><i></i><b>SUV</b></button>
+      <button type="button" data-v="convertible"><i></i><b>CONVERTIBLE</b></button>
     </div>
-  </header>
-  <aside class="legend" id="legend">
-    <button type="button" class="legend__q" id="legendToggle" aria-expanded="true" aria-label="Map legend">?</button>
-    <div class="legend__body"><b>MAP LEGEND</b><ul><li><i class="lg lg--line"></i>The process</li><li><i class="lg lg--star"></i>A step. Tap to open</li><li><i class="lg lg--car"></i>You are here</li></ul></div>
-  </aside>
-  <p class="hint">SCROLL / DRAG TO EXPLORE</p>
+    <button type="button" class="swap" id="btnVehicle" aria-expanded="false"><i id="swapPh"></i><span>SWAP<br>VEHICLE</span><em aria-hidden="true"></em></button>
+  </div>
 </div>
 
 <!-- step page -->
@@ -63,60 +71,51 @@
 <!-- steps dialog -->
 <div id="dlgSteps" class="dlg dlg--steps" hidden role="dialog" aria-modal="true" aria-label="Steps" data-lenis-prevent>
   <div class="dlg__bg" id="dlgStepsBg"></div>
-  <button type="button" class="x" data-close aria-label="Close">×</button>
+  <button type="button" class="x" data-close aria-label="Close"></button>
   <div class="dlg__in">
     <p class="script dlg__h" id="dlgStepsH">Steps</p>
     <ul class="dlg__list" id="dlgStepsList"></ul>
-    <div class="top__seg dlg__seg"><button type="button" class="is-on" data-tab="steps">STEPS</button><button type="button" data-tab="papers">PAPERS</button></div>
-    <div class="dlg__foot">
-      <span>Mind Curator Studio · Hyderabad, India</span>
-      <span><a id="fWa" target="_blank" rel="noopener">WHATSAPP</a><a id="fMail">EMAIL</a><a id="fIg" target="_blank" rel="noopener">INSTAGRAM</a></span>
-    </div>
+    <div class="dlg__papers" id="dlgPapers" hidden></div>
+    <div class="seg"><button type="button" class="is-on" data-tab="steps">STEPS</button><button type="button" data-tab="papers">PAPERS</button></div>
   </div>
+  <svg class="dlg__mini" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 44C22 10 36 52 52 30S84 8 114 26" fill="none" stroke="#F5EEDC" stroke-width="2.4" stroke-dasharray="0.1 6" stroke-linecap="round"/><circle cx="6" cy="44" r="4" fill="none" stroke="#FFC72C" stroke-width="2.4"/><circle cx="114" cy="26" r="4" fill="#FFC72C"/></svg>
+  <p class="dlg__links"><a id="fWa" target="_blank" rel="noopener">WHATSAPP</a><a id="fMail">EMAIL</a><a id="fIg" target="_blank" rel="noopener">INSTAGRAM</a></p>
 </div>
 
 <!-- stamps dialog -->
 <div id="dlgStamps" class="dlg dlg--stamps" hidden role="dialog" aria-modal="true" aria-label="Stamps" data-lenis-prevent>
-  <button type="button" class="x" data-close aria-label="Close">×</button>
+  <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <button type="button" class="x" data-close aria-label="Close"></button>
+  <div class="stamps__art" id="stampsArt" aria-hidden="true"></div>
+  <button type="button" class="pn pn--l" id="stPrev"><i class="dia"></i><span>PREV</span></button>
+  <button type="button" class="pn pn--r" id="stNext"><span>NEXT</span><i class="dia"></i></button>
   <div class="dlg__in">
-    <ul class="stamps__row" id="stampsRow"></ul>
-    <div class="stamps__ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="6"/><circle id="stampArc" cx="60" cy="60" r="52" fill="none" stroke="#FFC72C" stroke-width="6" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327" transform="rotate(-90 60 60)"/></svg><b id="stampBig">0/8</b></div>
-    <h2 class="stamps__h">COLLECT THE STEPS<br>REACH THE HANDOVER</h2>
-    <div class="stamps__badges" id="stampsBadges"></div>
-    <a class="pill pill--y" id="stampsCta" target="_blank" rel="noopener">START ON WHATSAPP</a>
-  </div>
-</div>
-
-<!-- vehicle panel -->
-<div id="vehicle" class="veh" hidden>
-  <div class="veh__head"><b>Swap vehicle</b><button type="button" class="x x--s" id="vehClose" aria-label="Close">×</button></div>
-  <div class="veh__opts">
-    <button type="button" data-v="van"><svg viewBox="0 0 60 34"><rect x="6" y="6" width="48" height="18" rx="4" fill="currentColor"/><circle cx="18" cy="26" r="5" fill="currentColor"/><circle cx="42" cy="26" r="5" fill="currentColor"/></svg>CAMPER VAN</button>
-    <button type="button" data-v="suv"><svg viewBox="0 0 60 34"><path d="M6 24V15h8l5-8h20l6 8h9v9z" fill="currentColor"/><circle cx="18" cy="26" r="6" fill="currentColor"/><circle cx="43" cy="26" r="6" fill="currentColor"/></svg>SUV</button>
-    <button type="button" data-v="convertible"><svg viewBox="0 0 60 34"><path d="M4 24v-7h18l4-6 2 6h28v7z" fill="currentColor"/><circle cx="16" cy="26" r="5" fill="currentColor"/><circle cx="44" cy="26" r="5" fill="currentColor"/></svg>CONVERTIBLE</button>
+    <div class="stamps__row"><ul id="stampsRowA"></ul><p class="stamps__ring"><b id="stampBig">0/8</b></p><ul id="stampsRowB"></ul></div>
+    <h2 class="stamps__h">COLLECT<br>THE STEPS<br>REACH THE<br>HANDOVER</h2>
+    <a class="pill pill--y pill--ring" id="stampsCta" target="_blank" rel="noopener">START ON WHATSAPP</a>
   </div>
 </div>
 
 <!-- route transition -->
-<div id="trans" class="trans" hidden aria-hidden="true">
-  <b class="trans__n" id="transN">0</b>
-  <svg class="trans__van" viewBox="0 0 160 90"><rect x="34" y="26" width="92" height="40" rx="8" fill="#FFC72C" stroke="#2B2118" stroke-width="3"/><rect x="34" y="42" width="92" height="6" fill="#F5EEDC"/><rect x="92" y="32" width="26" height="16" rx="3" fill="#0F4C4A"/><circle cx="56" cy="68" r="10" fill="#2B2118"/><circle cx="106" cy="68" r="10" fill="#2B2118"/></svg>
-  <p class="trans__t"><span>HEADING TO</span><b id="transT"></b></p>
-  <svg class="shield trans__shield" viewBox="0 0 40 44"><path d="M20 2l16 5v15c0 10-7 17-16 20C11 39 4 32 4 22V7z" fill="#2B2118"/><circle cx="14" cy="18" r="2.2" fill="#FFC72C"/><circle cx="26" cy="18" r="2.2" fill="#FFC72C"/><path d="M12 25c4 6 12 6 16 0" stroke="#FFC72C" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
-  <i class="trans__line" id="transLine"></i>
+<div id="trans" class="trans paper" hidden aria-hidden="true">
+  <div class="trans__mid">
+    <svg class="rearvan" viewBox="0 0 120 112" aria-hidden="true"><ellipse cx="60" cy="104" rx="50" ry="6" fill="rgba(43,33,24,.16)"/><rect x="20" y="86" width="16" height="18" rx="4" fill="#1c1a17"/><rect x="84" y="86" width="16" height="18" rx="4" fill="#1c1a17"/><rect x="14" y="26" width="92" height="68" rx="12" fill="#FFC72C" stroke="#2B2118" stroke-width="3"/><path d="M22 14h76a8 8 0 018 8v10H14V22a8 8 0 018-8z" fill="#F5EEDC" stroke="#2B2118" stroke-width="3"/><rect x="28" y="36" width="64" height="24" rx="5" fill="#23464a" stroke="#2B2118" stroke-width="3"/><rect x="14" y="66" width="92" height="7" fill="#F5EEDC"/><rect x="20" y="76" width="14" height="8" rx="2" fill="#D43D2A"/><rect x="86" y="76" width="14" height="8" rx="2" fill="#D43D2A"/><rect x="46" y="77" width="28" height="9" rx="2" fill="#F5EEDC" stroke="#2B2118" stroke-width="2"/><rect x="10" y="90" width="100" height="7" rx="3" fill="#2B2118"/></svg>
+    <i class="trans__dash"></i>
+    <b id="transN">0</b>
+    <p class="lk lk--col"><span class="caps">HEADING</span><span class="script">to</span><span class="caps" id="transT"></span></p>
+  </div>
+  <div class="wavy" aria-hidden="true"><svg viewBox="0 0 1000 120" preserveAspectRatio="none"><path class="wavy__t" d="M0 60C90 0 170 120 260 62S430 4 520 60 700 118 790 58 930 16 1000 60"/><path class="wavy__p" id="transLine" pathLength="1000" d="M0 60C90 0 170 120 260 62S430 4 520 60 700 118 790 58 930 16 1000 60"/></svg><i></i><i></i></div>
 </div>
-
-<div id="toast" class="toast" hidden><svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.6 6 .7-4.5 4.1 1.3 6L10 14.3 4.6 17.4l1.3-6L1.4 7.3l6-.7z" fill="#FFC72C"/></svg><p><span>NEW STAMP!</span><b id="toastT"></b></p></div>
 
 <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#F5EEDC;color:#2B2118;font:18px sans-serif;padding:24px;text-align:center">Mind Curator Studio, Hyderabad. WhatsApp +91 93983 59538 · themindcuratorstudio@gmail.com</p></noscript>
 
-<script src="vendor/three.iife.min.js?v=7"></script>
-<script src="vendor/gsap.min.js?v=7"></script>
-<script src="vendor/ScrollTrigger.min.js?v=7"></script>
-<script src="vendor/lenis.min.js?v=7"></script>
-<script src="js/data.js?v=7"></script>
-<script src="js/work.js?v=7"></script>
-<script src="js/world.js?v=7"></script>
-<script src="js/app.js?v=7"></script>
+<script src="vendor/three.iife.min.js?v=8"></script>
+<script src="vendor/gsap.min.js?v=8"></script>
+<script src="vendor/ScrollTrigger.min.js?v=8"></script>
+<script src="vendor/lenis.min.js?v=8"></script>
+<script src="js/data.js?v=8"></script>
+<script src="js/work.js?v=8"></script>
+<script src="js/world.js?v=8"></script>
+<script src="js/app.js?v=8"></script>
 </body>
 </html>
