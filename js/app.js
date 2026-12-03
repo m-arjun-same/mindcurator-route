@@ -77,7 +77,10 @@
     var jobs = [function () { state.gate = MC.noGL ? '' : safe(function () { return W.shot({ view: 'gate', pal: 4, veh: 'van', w: 1600, h: 900 }); }); }];
     S.forEach(function (s, i) { jobs.push(function () { state.hero[i] = MC.noGL ? '' : safe(function () { return W.shot({ view: 'rear', pal: i, lm: i, veh: W.vehicle, w: 1600, h: 900 }); }); }); });
     ['van', 'suv', 'convertible'].forEach(function (v) { jobs.push(function () { state.veh[v] = MC.noGL ? '' : safe(function () { return W.shotObj({ kind: 'veh', id: v, w: 220 }); }); }); });
-    var k = 0; (function run() { if (k >= jobs.length) { if (!MC.noGL) { state.map = safe(function () { return W.hubShot(420); }); W.setHub(); } return; } jobs[k++](); tick(); setTimeout(run, 16); })();
+    var k = 0; (function run() { if (k >= jobs.length) { if (!MC.noGL) { state.map = safe(function () { return W.hubShot(420); }); W.setHub(); } if (loaderDone) paintImgs(); return; } jobs[k++](); tick(); if (loaderDone) paintImgs(); setTimeout(run, 16); })();
+    /* If the 20s loader failsafe fired before these renders finished, paintImgs() in
+       finishLoader() found nothing to paint; re-paint as each render lands so the
+       vehicle and map thumbnails never stay blank on a slow device. */
   }
   /* pictures made on demand (all are renders of our own 3D scene) */
   function frontImg(i) { if (state.front[i] == null) state.front[i] = MC.noGL ? '' : safe(function () { return W.shot({ view: 'front', pal: i, lm: i, veh: W.vehicle, w: 1600, h: 900 }); }); return state.front[i]; }
